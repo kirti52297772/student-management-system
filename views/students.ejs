@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Management</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 40px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .name {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .info {
+      margin: 10px 0;
+      color: #555;
+    }
+
+    .actions {
+      margin-top: 15px;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-right: 10px;
+    }
+
+    .edit {
+      background-color: #e0ecff;
+      color: #004aad;
+    }
+
+    .delete {
+      background-color: #ff4d4d;
+      color: white;
+    }
+
+    .add-btn {
+      display: inline-block;
+      margin-bottom: 30px;
+      padding: 10px 18px;
+      background-color: #28a745;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1>Student List</h1>
+
+  <a class="add-btn" href="/students/add">+ Add Student</a>
+
+  <% if (students.length === 0) { %>
+    <p>No students found</p>
+  <% } else { %>
+
+    <% students.forEach(student => { %>
+      <div class="card">
+        <div class="name"><%= student.name %></div>
+        <div class="info">Age: <%= student.age %></div>
+        <div class="info">Course: <%= student.course %></div>
+
+        <div class="actions">
+          <a class="btn edit" href="/students/edit/<%= student._id %>">Edit</a>
+          <a class="btn delete" href="/students/delete/<%= student._id %>">Delete</a>
+        </div>
+      </div>
+    <% }) %>
+
+  <% } %>
+
+</body>
+</html>

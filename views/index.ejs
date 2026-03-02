@@ -1,0 +1,9 @@
+<h1>Students List</h1>
+<ul>
+  <% students.forEach(student => { %>
+    <li>
+      <%= student.name %> - <%= student.age %> 
+      <a href="/students/<%= student.id %>/edit">Edit</a>
+    </li>
+  <% }) %>
+</ul>

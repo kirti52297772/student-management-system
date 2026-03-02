@@ -1,0 +1,6 @@
+<h1>Edit Student</h1>
+<form action="/students/<%= student.id %>" method="POST">
+  <input type="text" name="name" value="<%= student.name %>" />
+  <input type="number" name="age" value="<%= student.age %>" />
+  <button type="submit">Save</button>
+</form>
